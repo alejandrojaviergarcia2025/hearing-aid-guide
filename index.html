@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ayuda del audífono</title>
-<meta name="claude:search" content="Guía familiar en español para un audífono ReSound Savi 3. La persona toca el problema (no oye, silba, no conecta) y sigue pasos cortos con un dibujo que señala la pieza. Incluye animaciones tipo video con pausa y voz para cambiar el filtro, la pila y colocarlo, además de cómo limpiarlo primero, fotos reales de cada pieza, un chat que pregunta y responde dudas, ajustes de la app, registro de pila y filtro, y mensaje para la clínica. Letra grande, rojo y blanco.">
+<meta name="claude:search" content="Guía familiar en español para un audífono ReSound Savi 3. La persona toca el problema (no oye, silba, no conecta) y sigue pasos cortos con un dibujo que señala la pieza. Incluye animaciones tipo video con pausa y voz para cambiar el filtro, la pila y colocarlo, además de cómo limpiarlo primero, fotos reales de cada pieza, un chat que pregunta y responde dudas sin cuenta, ajustes de la app, registro de pila y filtro, y mensaje para la clínica. Letra grande, rojo y blanco.">
 <meta name="description" content="Guía sencilla, con animaciones y fotos, para revisar un audífono ReSound Savi 3 en familia.">
 <meta property="og:title" content="Ayuda del audífono"><meta property="og:description" content="Guía paso a paso para revisar el audífono en familia."><meta property="og:type" content="website">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -129,10 +129,10 @@ button:disabled{opacity:.4;cursor:default}[hidden]{display:none!important}
 </div></section>
 
 <style>#chat .box{background:var(--soft);border-radius:16px;padding:18px;max-width:820px}#msgs{display:grid;gap:12px;max-height:520px;overflow-y:auto}.m{padding:12px 16px;border-radius:14px;max-width:88%;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);justify-self:start}.m.yo{background:var(--red);color:#fff;justify-self:end}.m button{display:block;margin-top:10px;width:100%}#quick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#quick button{min-height:48px;padding:8px 14px}#ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:12px}#q{width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);resize:vertical}#fl{display:block;margin-top:12px;font-weight:700}#fl input{display:block;margin-top:6px;width:100%;font-weight:400;font-size:17px}</style>
-<section class="band" id="chat"><div class="in"><h2>Pregúntale a Claude</h2><p style="margin-bottom:16px;max-width:820px">Escribe con tus palabras o usa el micrófono de tu teclado. Hay que entrar con una cuenta de Claude, que puede ser gratis. Puede equivocarse y no reemplaza al médico ni al audiólogo.</p>
+<section class="band" id="chat"><div class="in"><h2>Pregúntale al ayudante</h2><p style="margin-bottom:16px;max-width:820px"><span id="ci">Escribe con tus palabras, aunque sea con faltas de ortografía. No necesitas cuenta y lo que escribes no sale de tu celular. Son respuestas preparadas sobre este audífono; no reemplazan al médico ni al audiólogo.</span></p>
 <div class="box"><div id="msgs" aria-live="polite"></div><div id="quick"></div>
 <form id="ask"><textarea id="q" rows="2" aria-label="Tu pregunta" placeholder="Ejemplo: ya cambié el filtro y sigue sin oírse"></textarea><button class="go" id="send">Enviar</button></form>
-<label id="fl" hidden>Mandar una foto de la pieza<input type="file" id="pic2" accept="image/*"></label><p id="cn" role="status" style="margin-top:10px"></p></div></div></section>
+<button type="button" id="mic" hidden style="margin-top:12px">Hablar en vez de escribir</button><p id="mn" hidden style="font-size:16px;margin-top:6px">Al hablar, tu navegador puede mandar la voz a Apple o Google para volverla texto.</p><label id="fl" hidden>Mandar una foto de la pieza<input type="file" id="pic2" accept="image/*"></label><p id="cn" role="status" style="margin-top:10px"></p></div></div></section>
 
 <style>.log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.log>div{background:var(--soft);border-radius:16px;padding:20px}.big{font-size:32px;font-weight:700;line-height:1.1;margin:8px 0}.log button{width:100%;text-align:center;margin-top:12px}input{font:inherit;min-height:52px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);max-width:100%}#hist{list-style:none;padding:0;margin:16px 0 0}#hist li{display:flex;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:8px 0}#hist button{min-height:44px;padding:6px 14px;font-size:17px}@media(max-width:600px){.log{grid-template-columns:minmax(0,1fr)}}</style>
 <section class="band"><div class="in"><h2>¿Cuándo se cambió?</h2>
@@ -165,29 +165,14 @@ Enciende y se conecta al celular, pero no se oye. El filtro de la punta parece t
 <div class="row"><button class="go" id="copy">Copiar mensaje</button><a class="tel" href="tel:+50222789160">2278-9160</a><a class="tel" href="tel:+50239981976">3998-1976</a></div>
 <p style="margin-top:18px">Lleva el audífono, el estuche, la factura y el número de serie, que está adentro, donde va la pila.</p></div></section>
 
+<script src="js/datos.js"></script>
+<script src="js/ayudante.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 const F={filtro:['Así se ve el filtro de este audífono: el centro está café, señal de cera.',53,54,17],pila:['La pila en su tapita, con el signo + a la vista.',42,49,17],conector:['El conector: blanco, con la marca roja del lado derecho.',44,79,17],gomita:['La gomita. El sonido sale por estos agujeritos.',68,55,17],mic:['Uno de los micrófonos, en el borde del cuerpo.',24,31,13],app:['Así debe verse: Global y Speech clarity. Baja la barra hasta la rayita.',71,83,30,'alta']};
 const foto=k=>{const d=F[k],w=document.createElement('div'),g=document.createElement('span'),m=new Image(),c=document.createElement('i');g.className='foto '+(d[4]||'');m.src='fotos/'+k+'.jpg';m.alt=d[0];c.style.cssText='left:'+d[1]+'%;top:'+d[2]+'%;width:'+d[3]+'%';g.append(m,c);const t=document.createElement('p');t.textContent=d[0];t.style.fontSize='17px';w.append(g,t);return w};
-const FS={pila:'pila',app:'app',cable:'conector',filtro:'filtro',mic:'mic',quitar:'gomita',voz:'app',limpiar:'filtro'},VS={limpiar:'limpiar',mic:'limpiar',pila:'pila',filtro:'filtro',poner:'colocar'};
-const S={
-limpiar:['Límpialo primero','Abre la tapita para apagarlo. Limpia el cuerpo con un paño seco. Saca la gomita y cepilla la punta mirando hacia abajo, unas 10 veces, con un cepillo suave y seco. Pon la gomita firme y pruébalo.','La cera y el polvo tapan el sonido. Muchas veces con limpiarlo basta.','punta'],
-pila:['Revisa la pila','Abre la tapita. La pila debe tener el signo + hacia arriba. Ciérrala hasta sentir el clic y espera 15 segundos. Si la pila tiene más de una semana, pon una 312 nueva: quítale la lámina y espera 2 minutos antes de meterla.','Sin una pila buena, no enciende. Abrir y cerrar también lo reinicia.','pila'],
-app:['Revisa la app','Abre ReSound Smart 3D. Elige Global, comprueba que no esté en silencio y deja el volumen en la rayita.','Puede haber quedado en silencio o en otro programa.','boton'],
-cable:['Revisa el conector del cable','Abre la tapita para apagarlo. La piecita blanca con punto rojo debe estar al ras y sin moverse. Si está salida, presiónala suave, sin forzar.','Si está flojo, el sonido no llega a la punta.','cable'],
-filtro:['Si sigue tapado, cambia el filtro','Hazlo solo si ya lo limpiaste. Saca la gomita y mira el centro blanco con una linterna. Si sigue amarillo o café, está tapado: cámbialo. Vuelve a poner la gomita bien firme.','La cera tapa la salida del sonido. Es una de las fallas más comunes.','punta'],
-poner:['Colócalo otra vez','Va en el oído derecho. El cuerpo va detrás de la oreja y la gomita bien adentro, suave y sin forzar.','Si queda flojo, el sonido se escapa.','punta'],
-vol:['Sube un poquito el volumen','En la app, sube un punto a la vez y háblale a un metro. Si le molesta, bájalo.','Esa barra controla el sonido de alrededor.','boton'],
-bajar:['Baja el volumen','En la app, regresa el volumen a la rayita y pon agudos y graves en 0.','Muy alto puede silbar o molestar.','boton'],
-mic:['Limpia los micrófonos','Con un cepillo suave y seco, limpia los agujeritos del cuerpo.','Por ahí entra la voz de las personas.','mic'],
-voz:['Activa Speech clarity','En la app, usa Global con Speech clarity. En un restaurante, cambia a Oír en Ruido.','Ayuda a separar la voz del ruido.','boton'],
-hablar:['Háblale de frente','A un metro, despacio y sin gritar. Apaga la tele.','Ver la cara ayuda a entender, incluso con audífono.','mic'],
-quitar:['Quítaselo y revisa la gomita','Revisa que esté entera y firme. Si falta o se rompió, no se lo pongas.','La punta dura puede lastimar, y una gomita floja puede quedarse en el oído.','punta'],
-bt:['Enciende el Bluetooth y reinicia','Prende el Bluetooth del celular. Abre la tapita 10 segundos, ciérrala y acerca el audífono al celular.','El celular lo busca cuando acaba de encender.','pila'],
-otro:['Apaga el Bluetooth de otros celulares','Si otro teléfono de la familia ya se conectó, puede estar ganándole.','A veces se conecta primero al otro.','boton'],
-enlace:['Búscalo en los ajustes','En iPhone: Ajustes, Accesibilidad, Dispositivos auditivos. Tócalo y luego Enlazar. En Android: hazlo desde la app, no desde Bluetooth.','Después abre la app ReSound Smart 3D.','boton']};
-const P={nada:['No oye nada',['limpiar','pila','app','cable','filtro']],bajo:['Oye muy bajito',['limpiar','poner','app','vol','filtro']],entiende:['Oye, pero no entiende',['limpiar','voz','hablar','filtro']],silba:['Silba o chilla',['poner','bajar','quitar']],cel:['No conecta al celular',['bt','otro','enlace','pila']],duele:['Le molesta o le duele',['quitar','bajar','poner']]};
+const {FOTO:FS,ANIMACION:VS,PASOS:S,PROBLEMAS:P}=DATOS;
 let p=null,i=0;
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 const btn=(x,f,c)=>{const b=el('button',x,c);b.onclick=f;return b};
@@ -282,27 +267,35 @@ CLÍNICA: Audire, zona 10, Ciudad de Guatemala, 2278-9160 o 3998-1976.
 SEGURIDAD: pérdida de audición de golpe, dolor, mareo, sangre o secreción: médico hoy mismo. Pila tragada: emergencias de inmediato, bomberos 122 o 123. Nadie más debe ponérselo para probarlo. Nunca aguja, agua ni alcohol en la punta. Nunca usarlo sin gomita firme. No diagnostiques ni inventes; si no sabes, dilo y manda a la clínica.
 ANIMACIONES: si ayuda ver cómo se hace, termina con una de estas marcas sola en la última línea: [VER:limpiar] [VER:filtro] [VER:pila] [VER:colocar]. La página la convierte en botón; no la expliques.`;
 const HI='Hola. Te ayudo a revisar el audífono. ¿Qué está pasando: no se oye nada, se oye bajito, silba, o es otra cosa?';
-let turns=[],ctl=null,sample=null,imgs=false;
+let turns=[],ctl=null,sample=null;
 const bub=(t,me)=>{const e=el('div',t,me?'m yo':'m');$('msgs').append(e);$('msgs').scrollTop=1e6;return e};
 const fill=(e,t)=>{const m=t.match(/\[VER:(limpiar|filtro|pila|colocar)\]/);e.textContent=t.replace(/\[VER:?[^\]]*\]?\s*$/,'').trim();if(m)e.append(btn('Ver la animación',()=>{pick(m[1],0,true);$('video').scrollIntoView()}))};
 const ERR={rate_limited:'Claude está ocupado o llegaste al límite de tu cuenta. Prueba más tarde.',session_expired:'Entra otra vez a tu cuenta de Claude.',image_rejected:'Esa foto no se pudo leer. Prueba con otra.',refused:'No puedo ayudar con eso. Pregunta de otra forma.',prompt_too_large:'El mensaje es muy largo. Hazlo más corto.'};
 const OFF=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'];
-let out=false;
-const off=()=>{out=true;$('quick').hidden=$('fl').hidden=true;$('send').disabled=false;$('send').textContent='Copiar';$('cn').textContent='Aquí el chat no contesta directo. Escribe tu duda y toca Copiar. Luego abre Claude y pega el mensaje: ya lleva los datos del audífono. ';const l=el('a','Abrir Claude');l.href='https://claude.ai/new';l.target='_blank';l.rel='noopener';l.style.cssText='color:var(--mark);font-weight:700';$('cn').append(l)};
-async function copia(){const t=RULES.split('\nANIMACIONES')[0]+'\n\nMI PREGUNTA: '+($('q').value.trim()||'No se oye nada. Ayúdame paso a paso.');try{await navigator.clipboard.writeText(t);$('send').textContent='Copiado'}catch{$('q').value=t;$('q').select();$('send').textContent='Copia el texto'}}
+const ay=Ayudante.crear();
+const chips=l=>{$('quick').hidden=!l.length;$('quick').textContent='';l.forEach(t=>$('quick').append(btn(t,()=>ask(t))))};
+const lee=t=>{const v=window.speechSynthesis;if(!v)return;try{v.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';u.rate=.9;v.speak(u)}catch{}};
+function pinta(r){const b=bub(r.texto);if(r.foto)b.append(foto(r.foto));
+ if(r.animacion)b.append(btn('Ver la animación',()=>{pick(r.animacion,0,true);$('video').scrollIntoView()}));
+ if(r.clinica)b.append(btn('Ver teléfono y mensaje',()=>$('clinica').scrollIntoView()));
+ if(window.speechSynthesis)b.append(btn('Escuchar',()=>lee(r.texto)));
+ chips(r.botones);$('msgs').scrollTop=b.offsetTop-$('msgs').offsetTop-8}
+function off(){sample=null;$('fl').hidden=true;$('send').disabled=false;$('cn').textContent='';if(!$('msgs').children.length)pinta(ay.inicio());else chips(ay.inicio().botones);voces()}
+function voces(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R||window.claude)return;$('mic').hidden=$('mn').hidden=false;$('mic').onclick=()=>{const v=new R();v.lang='es-GT';$('mic').textContent='Te escucho...';v.onresult=e=>ask(e.results[0][0].transcript);v.onerror=()=>{$('cn').textContent='No pude oírte. Revisa el permiso del micrófono o escribe.'};v.onend=()=>{$('mic').textContent='Hablar en vez de escribir'};try{v.start()}catch{}}}
 async function ask(t){
- const file=$('pic2').files[0];t=(t||'').trim()||(file?'Mira esta foto del audífono. ¿Qué ves?':'');if(!t||ctl||!sample)return;
+ const file=$('pic2').files[0];t=(t||'').trim()||(file?'Mira esta foto del audífono. ¿Qué ves?':'');if(!t||ctl)return;if(!sample){$('q').value='';$('cn').textContent='';bub(t,true);return pinta(ay.responder(t))}
  $('q').value='';$('pic2').value='';$('quick').hidden=true;$('cn').textContent='';bub(t+(file?'\n(con foto)':''),true);turns.push({role:'user',content:t});
  const b=bub('Pensando...');ctl=new AbortController();$('send').textContent='Parar';
  try{const o={cache:false,signal:ctl.signal,onText:({text})=>{fill(b,text);$('msgs').scrollTop=1e6}};if(file)o.images=[file];
   const{text}=await sample([{role:'user',content:RULES},{role:'assistant',content:HI},...turns.slice(-24)],o);fill(b,text);turns.push({role:'assistant',content:text})}
- catch(e){turns.pop();if(e.text)fill(b,e.text);else b.remove();if(OFF.includes(e.code))off();else{$('cn').textContent=e.code=='cancelled'?'':ERR[e.code]||'No se pudo responder. Toca Enviar otra vez.';if(!e.text)$('q').value=t}}
+ catch(e){turns.pop();if(e.text)fill(b,e.text);else b.remove();if(OFF.includes(e.code)){off();pinta(ay.responder(t))}else{$('cn').textContent=e.code=='cancelled'?'':ERR[e.code]||'No se pudo responder. Toca Enviar otra vez.';if(!e.text)$('q').value=t}}
  ctl=null;$('send').textContent='Enviar';$('msgs').scrollTop=1e6}
-$('ask').onsubmit=e=>{e.preventDefault();out?copia():ctl?ctl.abort():ask($('q').value)};
-$('q').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(out)copia();else if(!ctl)ask($('q').value)}};
-for(const t of['No se oye nada','Se oye bajito','Silba','¿Qué filtro compro?','Se salió una pieza'])$('quick').append(btn(t,()=>ask(t)));
-bub(HI);$('send').disabled=true;$('cn').textContent='Conectando...';
-(async()=>{sample=await(window.claude?.use?.('sample')??null);if(!sample)return off();$('send').disabled=false;$('cn').textContent='';imgs=!!(await sample.limits().catch(()=>null))?.images;$('fl').hidden=!imgs})().catch(off);
+$('ask').onsubmit=e=>{e.preventDefault();ctl?ctl.abort():ask($('q').value)};
+$('q').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!ctl)ask($('q').value)}};
+(async()=>{const use=window.claude?.use;sample=use?await Promise.race([use('sample'),new Promise(r=>setTimeout(()=>r(null),12000))]):null;if(!sample)return off();
+ $('ci').textContent='Aquí contesta Claude con tu cuenta. Escribe con tus palabras. Puede equivocarse y no reemplaza al médico ni al audiólogo.';
+ if(!turns.length){bub(HI);chips(['No se oye nada','Se oye bajito','Silba','¿Qué filtro compro?'])}
+ $('fl').hidden=!(await sample.limits().catch(()=>null))?.images})().catch(off);
 
 let log=[];const K='audifono-registro';
 try{const v=JSON.parse(localStorage.getItem(K));if(Array.isArray(v))log=v}catch{}

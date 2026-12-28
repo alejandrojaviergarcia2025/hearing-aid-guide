@@ -1,0 +1,7 @@
+{
+  "name": "hearing-aid-helper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Family guide in Spanish to troubleshoot a hearing aid",
+  "scripts": { "test": "node --test tests/ayudante.test.js" }
+}
