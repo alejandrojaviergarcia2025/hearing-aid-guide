@@ -41,3 +41,7 @@ Están en `js/datos.js`, `js/ayudante.js` y al final de `index.html`.
 3. Sube los cambios a los dos repositorios.
 
 El sitio es público: no pongas nombres, números de serie ni datos médicos.
+
+## Si cambias los archivos de js/
+
+Sube el número `?v=3` en las dos líneas `<script src=...>` de `index.html`. Así los celulares cargan la versión nueva y no la guardada.
