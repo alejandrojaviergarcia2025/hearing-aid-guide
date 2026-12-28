@@ -11,11 +11,16 @@ Copia un renglón de `D.TEMAS` y cámbialo:
 ```
 
 - `si`: frases que lo activan. Escríbelas sin acentos y con pocas palabras.
+- `p`: la pregunta exacta, si quieres que salga en el menú. Agrégala también en `D.MENU`.
 - `a`: la respuesta.
 - `b`: botones que salen después.
 - `v`: animación (`limpiar`, `filtro`, `pila` o `colocar`).
 - `f`: foto (`filtro`, `pila`, `conector`, `gomita`, `mic` o `app`).
 - `clinica:1`: muestra el botón del teléfono.
+
+## Enseñarle otra palabra
+
+En `js/ayudante.js`, agrega el sinónimo en `CORTAS`, por ejemplo `hulito:'gomita'`.
 
 ## Cambiar un paso
 
